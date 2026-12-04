@@ -19,3 +19,7 @@ Das Design übernimmt den Stil des Adobe-Express-Logos: schwarzer Splatter mit r
 Schrift in den Vinyl-Icons: Audiowide (SIL Open Font License), in Pfade umgewandelt.
 
 Übergabe-Doku mit Themes, Aufbau und offenen Punkten: siehe `HANDOFF.md`.
+
+## Visitenkarten
+
+`card-*.svg` – Visitenkarten 85×55 mm (+3 mm Beschnitt) in allen 5 Themes, dazu Version 2 für Hell (`card-light-front-v2*.svg`). Erzeugt mit `tools/make-card.js`, Details in `HANDOFF.md`.

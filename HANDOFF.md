@@ -1,6 +1,6 @@
 # Handoff – Sound-Psycho's Label-Website
 
-Stand: 04.12.2026. Erste Demo, kein Produktivsystem.
+Stand: 04.12.2026. Erste Demo, kein Produktivsystem. Website, Icons und Visitenkarten.
 
 ## Was es ist
 
@@ -20,6 +20,8 @@ Der Stil kommt vom Logo aus Adobe Express: schwarzer Splatter mit rotem Versatz,
 | `icon-mono-white.svg` | Weiß auf transparent, für dunkle Shirts und Merch (kein Theme) |
 | `icon-mic.svg`, `icon-eye.svg`, `icon-wave.svg` | Verworfene Alternativ-Ideen, Schrift dort noch als `<text>` statt als Pfade |
 | `tools/make-icons.js` | Erzeugt alle Vinyl-Icons neu |
+| `card-*.svg` | Visitenkarten, siehe Abschnitt „Visitenkarten“ |
+| `tools/make-card.js` | Erzeugt alle Visitenkarten neu |
 
 ## Seitenaufbau (`index.html`)
 
@@ -63,7 +65,33 @@ Die Schrift gibt es bei Google Fonts bzw. github.com/google/fonts unter `ofl/aud
 Das Skript wandelt alle Texte in Pfade um, damit die Icons ohne installierte Schrift gleich aussehen.
 Farben je Variante stehen im Objekt `variants`.
 
+## Visitenkarten
+
+Format: 85×55 mm plus 3 mm Beschnitt rundum (Datei 91×61 mm). Alle Texte sind Audiowide-Pfade.
+Vorderseite: Plattenhülle, aus der rechts die Vinyl rutscht. Rückseite: Name, Funktion, Kontakt, Icon.
+
+| Datei | Inhalt |
+|---|---|
+| `card-<theme>-front.svg` / `card-<theme>-back.svg` | Original-Layout für alle 5 Themes (`dark`, `light`, `red`, `graphite`, `mono`), Logo zweizeilig, „HIPHOP LABEL“ |
+| `card-light-front-v2.svg` | **Version 2** (nur Hell): „MUSIC LABEL“, Logo einzeilig, Text auf gleiche Breite und mittig gesetzt, weicher Schatten an der Hülle |
+| `card-light-front-v2-ohne-kleckse.svg` | Version 2 ohne Farbkleckse, Textblock mittig auf der Karte |
+| `card-light-front-entwurf.svg`, `card-light-front-entwurf-2.svg` | ältere, verworfene Entwürfe |
+
+Neu erzeugen:
+
+```
+npm i opentype.js@1.3.4
+node tools/make-card.js Audiowide-Regular.ttf .
+```
+
+Das Skript liest die Icon-SVGs aus dem Zielordner. Kontaktdaten stehen oben im Skript (`NAME`, `ROLE`, `LINES`).
+Farben je Theme stehen im Objekt `themes`. Das Original-Layout erzeugt `front()`, Version 2 `frontWork()`.
+
+**Absprache:** Änderungen am Layout zuerst nur an einer Kopie für ein Theme machen. Auf andere Themes oder das Original erst übertragen, wenn ausdrücklich gewünscht.
+
 ## Offen / Platzhalter
+
+- Visitenkarten: Name, Funktion und Kontaktdaten sind **Platzhalter**. Version 2 gibt es bisher nur für Hell. Für die Druckerei fehlt noch ein PDF in CMYK.
 
 - Artists, Releases und Zahlen sind **Beispielinhalte**. Sie sind auf der Seite so markiert.
 - Play-Buttons spielen **kein Audio**, sie schalten nur die Anzeige um.
