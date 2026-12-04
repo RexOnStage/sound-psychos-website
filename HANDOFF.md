@@ -1,0 +1,77 @@
+# Handoff – Sound-Psycho's Label-Website
+
+Stand: 04.12.2026. Erste Demo, kein Produktivsystem.
+
+## Was es ist
+
+Eine statische Website für das HipHop-Label **Sound-Psycho's – Cause we sound psycho**.
+Der Stil kommt vom Logo aus Adobe Express: schwarzer Splatter mit rotem Versatz, weiße, breite Schrift (Audiowide) mit schwarzer Kontur und rotem Schatten.
+
+- Vorschau (privat, Claude-Artifact): https://claude.ai/artifact/U1tqyTxfSytf55W2Emqngj
+- Repo (privat): https://github.com/RexOnStage/sound-psychos-website
+
+## Dateien
+
+| Datei | Inhalt |
+|---|---|
+| `index.html` | Die ganze Website: HTML, CSS und JS in einer Datei, kein Build |
+| `icon.svg` | Haupt-Icon (Vinyl, dunkel), Standard-Favicon |
+| `icon-light.svg`, `icon-red.svg`, `icon-graphite.svg`, `icon-mono-black.svg` | Icon-Varianten, je eine pro Theme |
+| `icon-mono-white.svg` | Weiß auf transparent, für dunkle Shirts und Merch (kein Theme) |
+| `icon-mic.svg`, `icon-eye.svg`, `icon-wave.svg` | Verworfene Alternativ-Ideen, Schrift dort noch als `<text>` statt als Pfade |
+| `tools/make-icons.js` | Erzeugt alle Vinyl-Icons neu |
+
+## Seitenaufbau (`index.html`)
+
+Kopfzeile mit Logo, Theme-Umschalter und MENU-Button (Vollbild-Menü) → Startbereich mit Splatter und Logo → Artists (Comic-Porträts) → Releases (Cover und Play-Buttons) → Label-Text mit Zahlen → Demo-Formular → Footer.
+
+Bilder sind SVG, im JS erzeugt:
+- **Splatter:** zufällige Kreisgruppen mit festem Seed. Jedes `<svg class="splat">` steuert sie über `data-n` (Anzahl) und `data-r` (Größe).
+- **Comic-Porträts:** `rapper(o, i)`. Die Optionen stehen im Array `artists`: Hautfarbe, Kopfbedeckung, Brille, Kette, Kopfhörer usw.
+- **Cover:** `cover(i, t)`, ein Motiv pro Release in der Reihenfolge des Arrays `rel`.
+
+## Themes
+
+Fünf Themes. Der Umschalter oben besteht aus den Icon-Varianten selbst.
+
+| Key | Icon | Look |
+|---|---|---|
+| `dark` | `icon.svg` | Standard: schwarz und rot |
+| `light` | `icon-light.svg` | Creme, schwarz und rot |
+| `red` | `icon-red.svg` | Rot mit schwarzen Akzenten |
+| `graphite` | `icon-graphite.svg` | Anthrazit, schwarz und weiß |
+| `mono` | `icon-mono-black.svg` | Weiß und schwarz |
+
+So funktioniert es:
+- Alle Farben sind CSS-Variablen in `:root` (`--bg`, `--ink`, `--red` als Akzent, `--out` als Kontur, `--bA/--bB/--bC` für die Splatter-Schichten, `--art` als Bildfilter usw.).
+- Jedes Theme ist ein Block `:root[data-skin=…]`.
+- Der Script-Teil `setSkin()` setzt `data-skin` auf `<html>`, tauscht Menü-Logo und Favicon und speichert die Wahl in `localStorage` (`sp-skin`).
+
+**Neues Theme anlegen:**
+1. CSS-Block `:root[data-skin=neu]{…}` anlegen.
+2. Button in `.skins` einfügen.
+3. Eintrag in `icons` im Script ergänzen.
+
+## Icons neu erzeugen
+
+```
+npm i opentype.js@1.3.4
+node tools/make-icons.js Audiowide-Regular.ttf .
+```
+
+Die Schrift gibt es bei Google Fonts bzw. github.com/google/fonts unter `ofl/audiowide` (SIL Open Font License). Sie liegt nicht im Repo.
+Das Skript wandelt alle Texte in Pfade um, damit die Icons ohne installierte Schrift gleich aussehen.
+Farben je Variante stehen im Objekt `variants`.
+
+## Offen / Platzhalter
+
+- Artists, Releases und Zahlen sind **Beispielinhalte**. Sie sind auf der Seite so markiert.
+- Play-Buttons spielen **kein Audio**, sie schalten nur die Anzeige um.
+- Das Demo-Formular prüft nur die Eingaben und **verschickt nichts**, weil es kein Backend gibt. Möglich wären z. B. Formspree oder Netlify Forms.
+- Social-Links zeigen auf die Startseiten von Instagram, YouTube, SoundCloud und Spotify, nicht auf Label-Profile.
+- Comic-Porträts und Cover sind Code-Grafiken. Für echte Fotos oder Artworks müssen sie gegen Bilddateien getauscht werden.
+- Bei LXR sind die Goldzähne im Porträt kaum zu sehen.
+- In 32 px Größe ist die Ringschrift im Favicon nicht lesbar. Besser wäre eine eigene reduzierte Favicon-Version (nur Platte und „SP“).
+- In `icon-mono-black/-white` sind die Rillen halbtransparent. Für Siebdruck oder Stempel müssen sie vereinfacht werden.
+- Kein Hosting eingerichtet. GitHub Pages würde direkt funktionieren (Settings → Pages → Branch `main`).
+- Ungeprüft: Darstellung mit geladener Google-Schrift. In der lokalen Vorschau fehlte die Netzverbindung, dort lief eine Ersatzschrift. Mit ihr bricht auf dem Handy „SOUND-PSYCHO'S“ im Startbereich in zwei Zeilen um.

@@ -12,7 +12,10 @@ Das Design übernimmt den Stil des Adobe-Express-Logos: schwarzer Splatter mit r
 
 - `icon.svg` – Haupt-Icon: Vinyl mit Spiralrillen, Tonarm und SP-Label (auch Favicon der Website)
 - `icon-light.svg`, `icon-red.svg` – Farbvarianten
+- `icon-graphite.svg` – Graphit-Variante
 - `icon-mono-black.svg`, `icon-mono-white.svg` – einfarbig, transparenter Hintergrund (Merch, Stempel)
 - `icon-mic.svg`, `icon-eye.svg`, `icon-wave.svg` – alternative Ideen (Schrift dort noch nicht als Pfade)
 
 Schrift in den Vinyl-Icons: Audiowide (SIL Open Font License), in Pfade umgewandelt.
+
+Übergabe-Doku mit Themes, Aufbau und offenen Punkten: siehe `HANDOFF.md`.
