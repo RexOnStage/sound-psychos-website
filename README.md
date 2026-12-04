@@ -7,3 +7,12 @@ Das Design übernimmt den Stil des Adobe-Express-Logos: schwarzer Splatter mit r
 - Comic-Porträts der Artists und die Track-Cover sind SVG-Grafiken im Code
 - Artists, Releases und Zahlen sind Beispielinhalte
 - Play-Buttons ohne Audio, Demo-Formular ohne Backend
+
+## Icons
+
+- `icon.svg` – Haupt-Icon: Vinyl mit Spiralrillen, Tonarm und SP-Label (auch Favicon der Website)
+- `icon-light.svg`, `icon-red.svg` – Farbvarianten
+- `icon-mono-black.svg`, `icon-mono-white.svg` – einfarbig, transparenter Hintergrund (Merch, Stempel)
+- `icon-mic.svg`, `icon-eye.svg`, `icon-wave.svg` – alternative Ideen (Schrift dort noch nicht als Pfade)
+
+Schrift in den Vinyl-Icons: Audiowide (SIL Open Font License), in Pfade umgewandelt.
