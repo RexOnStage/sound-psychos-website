@@ -1,6 +1,6 @@
 # Handoff – Sound-Psycho's Label-Website
 
-Stand: 04.12.2026. Erste Demo, kein Produktivsystem. Website, Icons und Visitenkarten.
+Stand: 06.12.2026. Erste Demo, kein Produktivsystem. Website, Icons und Visitenkarten.
 
 ## Was es ist
 
@@ -76,6 +76,10 @@ Vorderseite: Plattenhülle, aus der rechts die Vinyl rutscht. Rückseite: Name, 
 | `card-light-front-v2.svg` | **Version 2** (nur Hell): „MUSIC LABEL“, Logo einzeilig, Text auf gleiche Breite und mittig gesetzt, weicher Schatten an der Hülle |
 | `card-light-front-v2-ohne-kleckse.svg` | Version 2 ohne Farbkleckse, Textblock mittig auf der Karte |
 | `card-light-front-entwurf.svg`, `card-light-front-entwurf-2.svg` | ältere, verworfene Entwürfe |
+| `card-light-front-v2-ohne-kleckse.png`, `card-light-back.png` | PNG-Export dieser Kombination, 1075×721 px (300 dpi), **inklusive** 3 mm Beschnitt |
+
+PNG-Export (Windows, headless Edge): eine kleine HTML-Seite mit `<img src="karte.svg" style="width:1075px;height:721px">` anlegen, dann
+`msedge --headless=new --hide-scrollbars --allow-file-access-from-files --window-size=1075,721 --screenshot=karte.png file:///…/seite.html`.
 
 Neu erzeugen:
 
@@ -91,7 +95,7 @@ Farben je Theme stehen im Objekt `themes`. Das Original-Layout erzeugt `front()`
 
 ## Offen / Platzhalter
 
-- Visitenkarten: Name, Funktion und Kontaktdaten sind **Platzhalter**. Version 2 gibt es bisher nur für Hell. Für die Druckerei fehlt noch ein PDF in CMYK.
+- Visitenkarten: Name, Funktion und Kontaktdaten sind **Platzhalter**. Version 2 gibt es bisher nur für Hell. PNGs (RGB) gibt es nur für Hell V2 ohne Kleckse und die helle Rückseite. Für die Druckerei fehlt noch ein PDF in CMYK.
 
 - Artists, Releases und Zahlen sind **Beispielinhalte**. Sie sind auf der Seite so markiert.
 - Play-Buttons spielen **kein Audio**, sie schalten nur die Anzeige um.
