@@ -77,6 +77,24 @@ nav .logo{font-size:clamp(16px,2.4vw,22px);text-decoration:none;display:flex;ali
 .eq i{width:3px;background:var(--red);animation:eq .8s infinite alternate}
 .eq i:nth-child(2){animation-delay:.2s}.eq i:nth-child(3){animation-delay:.4s}
 @keyframes eq{from{height:3px}to{height:14px}}
+/* merch shop */
+.shopbar{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;margin-bottom:24px}
+.shopbar>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.shopbar b{font-size:14px;color:var(--dim);margin-right:4px;font-weight:600}
+.chip{min-height:44px;padding:8px 16px;border:2px solid var(--line);background:var(--char);color:var(--ink);font:600 15px Barlow,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{border-color:var(--out);background:var(--red);color:#fff;box-shadow:3px 3px 0 var(--out)}
+.sw{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}
+.sw[aria-pressed=true]{outline:3px solid var(--red);outline-offset:2px}
+.set{margin:0 0 28px;background:var(--pic);border:2px solid var(--out);box-shadow:6px 6px 0 var(--red)}
+.set img{display:block;width:100%;height:auto}
+.set figcaption{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:12px 16px}
+.set .cta{margin:0}
+.prod .pic img{display:block;width:100%;height:100%;object-fit:contain}
+.prod .row{display:flex;flex-wrap:wrap;gap:10px;align-items:end;justify-content:space-between;margin-top:12px}
+.prod .price{font-family:Audiowide,sans-serif;font-size:20px}
+.prod select{min-height:44px;padding:8px}
+.prod .cta{margin:0;min-height:44px;padding:8px 16px;box-shadow:3px 3px 0 var(--out);cursor:pointer;font:800 14px Barlow,sans-serif;text-transform:uppercase}
+#cartMsg{margin:18px 0 0;color:var(--tag);font-weight:600;min-height:1.5em}
 /* about + demo */
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:clamp(28px,5vw,64px);align-items:start}
 .about p{max-width:65ch;margin:0 0 16px}
@@ -120,7 +138,7 @@ footer p{position:relative;color:var(--dim);font-size:14px;margin:16px 0 0}
 </nav>
 <div id="ov" role="dialog" aria-modal="true" aria-label="Menü">
   <button id="close" aria-label="Menü schließen">✕</button>
-  <a href="#top">Home</a><a href="#artists">Artists</a><a href="#releases">Releases</a><a href="#about">Label</a><a href="#demo">Demo senden</a>
+  <a href="#top">Home</a><a href="#artists">Artists</a><a href="#releases">Releases</a><a href="#shop">Merch</a><a href="#about">Label</a><a href="#demo">Demo senden</a>
 </div>
 
 <header class="hero" id="top">
@@ -150,6 +168,18 @@ footer p{position:relative;color:var(--dim);font-size:14px;margin:16px 0 0}
   <h2 class="h">Releases</h2>
   <ul class="rel" id="relList"></ul>
   <p class="note">Beispielinhalte – Play-Buttons sind Platzhalter ohne Audio.</p>
+</div></section>
+
+<section class="band" id="shop"><div class="wrap">
+  <h2 class="h">Merch</h2>
+  <div class="shopbar">
+    <div role="group" aria-label="Stil wählen" id="shopStyle"><b>Stil</b></div>
+    <div role="group" aria-label="Farbe wählen" id="shopColor"><b>Farbe</b></div>
+  </div>
+  <figure class="set"><img id="setImg" width="1400" height="788" alt=""><figcaption><span id="setCap"></span><button class="cta" id="setAdd" type="button" style="cursor:pointer">Komplettes Set · 179,90 €</button></figcaption></figure>
+  <div class="grid" id="shopGrid"></div>
+  <p id="cartMsg" role="status"></p>
+  <p class="note">Vorschau-Mockups und Beispielpreise – noch kein Checkout.</p>
 </div></section>
 
 <div class="divider"><svg class="splat" data-n="320" data-r="16" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"></svg></div>
@@ -323,10 +353,51 @@ footer p{position:relative;color:var(--dim);font-size:14px;margin:16px 0 0}
     if (bad) { msg.textContent = 'Bitte „' + bad.parentElement.firstChild.textContent.trim() + '“ korrekt ausfüllen.'; bad.focus(); return; }
     msg.textContent = 'Formular geprüft – noch kein Versand eingerichtet (Backend fehlt).';
   });
+  // merch shop: 4 styles x 5 colours, images from tools/make-shop-images.ps1 (shop/<style>-<colour>[-<product>].jpg)
+  const styles = { vinyl: 'Vinyl', badge: 'SP-Badge', hero: 'Schriftzug', comic: 'Comic' };
+  const colors = { dark: ['Dunkel', '#0b0b0b', '#e5352b'], light: ['Creme', '#f4f1ea', '#e5352b'], red: ['Rot', '#e5352b', '#0b0b0b'], graphite: ['Graphit', '#333', '#000'], mono: ['Schwarz-Weiß', '#fff', '#000'] };
+  const sizes = ['S', 'M', 'L', 'XL', 'XXL'];
+  const products = [
+    ['tee', 'T-Shirt', 29.9, sizes], ['hoodie', 'Kapuzenhoodie', 59.9, sizes], ['cap', 'Cap', 24.9, ['One Size']],
+    ['shorts', 'Sportshorts', 34.9, sizes], ['socks', 'Sportsocken (Paar)', 12.9, ['39–42', '43–46']], ['pad', 'Mousepad XXL', 29.9, ['XXL']]
+  ];
+  const eur = n => n.toFixed(2).replace('.', ',') + ' €';
+  const shop = { style: 'vinyl', color: 'dark' }, cart = [];
+  const styleBox = document.getElementById('shopStyle'), colorBox = document.getElementById('shopColor'), grid = document.getElementById('shopGrid'), cartMsg = document.getElementById('cartMsg');
+  styleBox.insertAdjacentHTML('beforeend', Object.entries(styles).map(([k, n]) => `<button class="chip" data-style="${k}">${n}</button>`).join(''));
+  colorBox.insertAdjacentHTML('beforeend', Object.entries(colors).map(([k, [n, a, b]]) => `<button class="sw" data-color="${k}" aria-label="${n}" title="${n}" style="background:linear-gradient(135deg,${a} 55%,${b} 55%)"></button>`).join(''));
+  const renderShop = () => {
+    const base = `shop/${shop.style}-${shop.color}`, look = `${styles[shop.style]} · ${colors[shop.color][0]}`;
+    for (const b of styleBox.querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.style === shop.style);
+    for (const b of colorBox.querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.color === shop.color);
+    const img = document.getElementById('setImg');
+    img.src = base + '.jpg'; img.alt = `Merch-Set ${look}: T-Shirt, Hoodie, Cap, Shorts, Socken und Mousepad`;
+    document.getElementById('setCap').textContent = 'Set ' + look;
+    grid.innerHTML = products.map(([k, n, p, s], i) => `
+      <article class="card prod"><div class="pic"><img src="${base}-${k}.jpg" alt="${n} ${look}" loading="lazy"></div>
+      <div class="txt"><h3>${n}</h3><p>${look}</p>
+      <div class="row"><span class="price">${eur(p)}</span>
+      ${s.length > 1 ? `<label>Größe<select data-i="${i}">${s.map(x => `<option>${x}</option>`).join('')}</select></label>` : `<span class="tag">${s[0]}</span>`}
+      <button class="cta" data-i="${i}">In den Warenkorb</button></div></div></article>`).join('');
+  };
+  const addToCart = (name, price) => {
+    cart.push(price);
+    cartMsg.textContent = `${name} hinzugefügt. Warenkorb: ${cart.length} Artikel · ${eur(cart.reduce((a, b) => a + b, 0))} – Demo, noch kein Checkout.`;
+  };
+  styleBox.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { shop.style = b.dataset.style; renderShop(); } });
+  colorBox.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { shop.color = b.dataset.color; renderShop(); } });
+  grid.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const [, n, p, s] = products[b.dataset.i], sel = grid.querySelector(`select[data-i="${b.dataset.i}"]`);
+    addToCart(`${n} (${styles[shop.style]}, ${colors[shop.color][0]}, ${sel ? sel.value : s[0]})`, p);
+  });
+  document.getElementById('setAdd').addEventListener('click', () => addToCart(`Komplettes Set (${styles[shop.style]}, ${colors[shop.color][0]})`, 179.9));
+
   // skin switcher, remembered per browser
   const icons = { dark: 'icon.svg', light: 'icon-light.svg', red: 'icon-red.svg', graphite: 'icon-graphite.svg', mono: 'icon-mono-black.svg' };
   const setSkin = k => {
     if (!icons[k]) k = 'dark';
+    shop.color = k; renderShop(); // shop shows merch in the site's colour; own picker can change it after
     document.documentElement.dataset.skin = k;
     document.getElementById('navIcon').src = icons[k];
     document.getElementById('fav').href = icons[k];

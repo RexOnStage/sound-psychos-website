@@ -8,6 +8,11 @@ Das Design übernimmt den Stil des Adobe-Express-Logos: schwarzer Splatter mit r
 - Artists, Releases und Zahlen sind Beispielinhalte
 - Play-Buttons ohne Audio, Demo-Formular ohne Backend
 
+## Merch-Shop
+
+Bereich „Merch“ auf der Website: 4 Stile (Vinyl, SP-Badge, Schriftzug, Comic) × 5 Farben, je Set T-Shirt, Kapuzenhoodie, Cap, Sportshorts, Sportsocken und Mousepad XXL. Preise sind Beispielwerte, der Warenkorb ist eine Demo ohne Checkout.
+Die Bilder in `shop/` sind aus den ImageGen-Mockups geschnitten: `powershell -File tools/make-shop-images.ps1 -Src <Ordner merch/sound-psychos>`.
+
 ## Icons
 
 - `icon.svg` – Haupt-Icon: Vinyl mit Spiralrillen, Tonarm und SP-Label (auch Favicon der Website)

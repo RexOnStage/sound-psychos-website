@@ -1,6 +1,6 @@
 # Handoff – Sound-Psycho's Label-Website
 
-Stand: 06.12.2026. Erste Demo, kein Produktivsystem. Website, Icons und Visitenkarten.
+Stand: 06.12.2026. Erste Demo, kein Produktivsystem. Website mit Merch-Shop, Icons und Visitenkarten.
 
 ## Was es ist
 
@@ -22,10 +22,12 @@ Der Stil kommt vom Logo aus Adobe Express: schwarzer Splatter mit rotem Versatz,
 | `tools/make-icons.js` | Erzeugt alle Vinyl-Icons neu |
 | `card-*.svg` | Visitenkarten, siehe Abschnitt „Visitenkarten“ |
 | `tools/make-card.js` | Erzeugt alle Visitenkarten neu |
+| `shop/*.jpg` | Merch-Bilder: Set-Ansicht und 6 Produktzuschnitte je Stil und Farbe |
+| `tools/make-shop-images.ps1` | Erzeugt `shop/` aus den ImageGen-Mockups neu |
 
 ## Seitenaufbau (`index.html`)
 
-Kopfzeile mit Logo, Theme-Umschalter und MENU-Button (Vollbild-Menü) → Startbereich mit Splatter und Logo → Artists (Comic-Porträts) → Releases (Cover und Play-Buttons) → Label-Text mit Zahlen → Demo-Formular → Footer.
+Kopfzeile mit Logo, Theme-Umschalter und MENU-Button (Vollbild-Menü) → Startbereich mit Splatter und Logo → Artists (Comic-Porträts) → Releases (Cover und Play-Buttons) → Merch-Shop → Label-Text mit Zahlen → Demo-Formular → Footer.
 
 Bilder sind SVG, im JS erzeugt:
 - **Splatter:** zufällige Kreisgruppen mit festem Seed. Jedes `<svg class="splat">` steuert sie über `data-n` (Anzahl) und `data-r` (Größe).
@@ -53,6 +55,34 @@ So funktioniert es:
 1. CSS-Block `:root[data-skin=neu]{…}` anlegen.
 2. Button in `.skins` einfügen.
 3. Eintrag in `icons` im Script ergänzen.
+
+## Merch-Shop
+
+Bereich `#shop` in `index.html`, im Menü als „Merch“. 4 Stile × 5 Farben = 20 Sets, je Set 6 Produkte.
+
+| Stil-Key | Name | Vorlage |
+|---|---|---|
+| `vinyl` | Vinyl | Visitenkarte, Vorderseite |
+| `badge` | SP-Badge | Visitenkarte, Rückseite |
+| `hero` | Schriftzug | Website, Startbereich |
+| `comic` | Comic | Website, Artist-Karten |
+
+Farben nutzen die Theme-Keys (`dark`, `light`, `red`, `graphite`, `mono`). Produkte: `tee`, `hoodie`, `cap`, `shorts`, `socks`, `pad`.
+Bildnamen: `shop/<stil>-<farbe>.jpg` (ganzes Set, 1400 px breit) und `shop/<stil>-<farbe>-<produkt>.jpg` (Zuschnitt, max. 640 px).
+
+So funktioniert es:
+- Script-Teil „merch shop“: Objekte `styles`, `colors` und Array `products` (Key, Name, Preis, Größen). `renderShop()` baut Set-Bild und Produktkarten neu.
+- Die Shop-Farbe folgt dem Theme der Seite (`setSkin()` setzt sie). Danach lässt sie sich im Shop eigenständig wechseln.
+- Warenkorb: nur ein Array im Speicher. Anzahl und Summe stehen in `#cartMsg`. Kein Checkout, nichts wird gespeichert.
+
+Bilder neu erzeugen (Windows PowerShell, nutzt System.Drawing, keine Installation nötig):
+
+```
+powershell -File tools/make-shop-images.ps1 -Src "C:/Users/robin/Documents/ChatGPT/gadgetz-gaming/merch/sound-psychos"
+```
+
+Quelle sind die Mockups im Projekt `gadgetz-gaming` (`merch/sound-psychos/<farbe>-vinyl|badge.png` und `website/<farbe>-hero|comic.png`, Farbnamen dort deutsch: dunkel, creme, rot, graphit, mono; siehe dortiges `HANDOFF.md`).
+Das Skript findet die 6 Produkte über Kanten: Es teilt bei der leersten Zeile in zwei Reihen, dann bei den leersten Spalten in je 3 Produkte. Das setzt das Layout T-Shirt, Hoodie, Cap oben und Shorts, Socken, Mousepad unten voraus. Neue Mockups mit anderem Aufbau danach ansehen.
 
 ## Icons neu erzeugen
 
@@ -94,6 +124,8 @@ Farben je Theme stehen im Objekt `themes`. Das Original-Layout erzeugt `front()`
 **Absprache:** Änderungen am Layout zuerst nur an einer Kopie für ein Theme machen. Auf andere Themes oder das Original erst übertragen, wenn ausdrücklich gewünscht.
 
 ## Offen / Platzhalter
+
+- Merch-Shop: Preise sind **Beispielwerte** (T-Shirt 29,90 €, Hoodie 59,90 €, Cap 24,90 €, Shorts 34,90 €, Socken 12,90 €, Mousepad 29,90 €, Set 179,90 €). Kein Checkout und kein Shop-Anbieter angebunden (möglich z. B. Shopify, Spreadshirt oder ein Print-on-Demand-Dienst). Die Bilder sind ImageGen-Vorschauen, keine Produktfotos. Bei einigen T-Shirt-Zuschnitten ist der Ärmelrand knapp. Mousepad-Endmaß und Größentabellen fehlen.
 
 - Visitenkarten: Name, Funktion und Kontaktdaten sind **Platzhalter**. Version 2 gibt es bisher nur für Hell. PNGs (RGB) gibt es nur für Hell V2 ohne Kleckse und die helle Rückseite. Für die Druckerei fehlt noch ein PDF in CMYK.
 
