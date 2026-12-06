@@ -15,8 +15,9 @@ Der Stil kommt vom Logo aus Adobe Express: schwarzer Splatter mit rotem Versatz,
 | Datei | Inhalt |
 |---|---|
 | `index.html` | Die ganze Website: HTML, CSS und JS in einer Datei, kein Build |
-| `icon.svg` | Haupt-Icon (Vinyl, dunkel), Standard-Favicon |
-| `icon-light.svg`, `icon-red.svg`, `icon-graphite.svg`, `icon-mono-black.svg` | Icon-Varianten, je eine pro Theme |
+| `icon.svg` | Haupt-Icon (Vinyl, dunkel) |
+| `icon-light.svg` | Icon-Variante Hell, Standard-Favicon |
+| `icon-red.svg`, `icon-graphite.svg`, `icon-mono-black.svg` | Icon-Varianten, je eine pro Theme |
 | `icon-mono-white.svg` | Weiß auf transparent, für dunkle Shirts und Merch (kein Theme) |
 | `icon-mic.svg`, `icon-eye.svg`, `icon-wave.svg` | Verworfene Alternativ-Ideen, Schrift dort noch als `<text>` statt als Pfade |
 | `tools/make-icons.js` | Erzeugt alle Vinyl-Icons neu |
@@ -40,8 +41,8 @@ Fünf Themes. Der Umschalter oben besteht aus den Icon-Varianten selbst.
 
 | Key | Icon | Look |
 |---|---|---|
-| `dark` | `icon.svg` | Standard: schwarz und rot |
-| `light` | `icon-light.svg` | Creme, schwarz und rot |
+| `dark` | `icon.svg` | Schwarz und rot |
+| `light` | `icon-light.svg` | Standard: creme, schwarz und rot |
 | `red` | `icon-red.svg` | Rot mit schwarzen Akzenten |
 | `graphite` | `icon-graphite.svg` | Anthrazit, schwarz und weiß |
 | `mono` | `icon-mono-black.svg` | Weiß und schwarz |
@@ -50,6 +51,7 @@ So funktioniert es:
 - Alle Farben sind CSS-Variablen in `:root` (`--bg`, `--ink`, `--red` als Akzent, `--out` als Kontur, `--bA/--bB/--bC` für die Splatter-Schichten, `--art` als Bildfilter usw.).
 - Jedes Theme ist ein Block `:root[data-skin=…]`.
 - Der Script-Teil `setSkin()` setzt `data-skin` auf `<html>`, tauscht Menü-Logo und Favicon und speichert die Wahl in `localStorage` (`sp-skin`).
+- Standard ist `light`: gesetzt in `<html data-skin="light">`, im Favicon-Link, im Kopfzeilen-Logo und in `setSkin()`. Ohne gespeicherte Wahl startet die Seite hell.
 
 **Neues Theme anlegen:**
 1. CSS-Block `:root[data-skin=neu]{…}` anlegen.

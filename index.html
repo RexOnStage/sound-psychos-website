@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-skin="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sound-Psycho's Label</title>
-<link rel="icon" id="fav" href="icon.svg" type="image/svg+xml">
+<link rel="icon" id="fav" href="icon-light.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Barlow:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -126,7 +126,7 @@ footer p{position:relative;color:var(--dim);font-size:14px;margin:16px 0 0}
 </head>
 <body>
 <nav>
-  <a class="logo" href="#top"><img id="navIcon" src="icon.svg" alt="" width="44" height="44"><span>Sound-Psycho's</span></a>
+  <a class="logo" href="#top"><img id="navIcon" src="icon-light.svg" alt="" width="44" height="44"><span>Sound-Psycho's</span></a>
   <div class="skins" role="group" aria-label="Design wählen">
     <button data-skin="dark" aria-label="Design Dunkel" title="Dunkel"><img src="icon.svg" alt=""></button>
     <button data-skin="light" aria-label="Design Hell" title="Hell"><img src="icon-light.svg" alt=""></button>
@@ -362,7 +362,7 @@ footer p{position:relative;color:var(--dim);font-size:14px;margin:16px 0 0}
     ['shorts', 'Sportshorts', 34.9, sizes], ['socks', 'Sportsocken (Paar)', 12.9, ['39–42', '43–46']], ['pad', 'Mousepad XXL', 29.9, ['XXL']]
   ];
   const eur = n => n.toFixed(2).replace('.', ',') + ' €';
-  const shop = { style: 'vinyl', color: 'dark' }, cart = [];
+  const shop = { style: 'vinyl', color: 'light' }, cart = [];
   const styleBox = document.getElementById('shopStyle'), colorBox = document.getElementById('shopColor'), grid = document.getElementById('shopGrid'), cartMsg = document.getElementById('cartMsg');
   styleBox.insertAdjacentHTML('beforeend', Object.entries(styles).map(([k, n]) => `<button class="chip" data-style="${k}">${n}</button>`).join(''));
   colorBox.insertAdjacentHTML('beforeend', Object.entries(colors).map(([k, [n, a, b]]) => `<button class="sw" data-color="${k}" aria-label="${n}" title="${n}" style="background:linear-gradient(135deg,${a} 55%,${b} 55%)"></button>`).join(''));
@@ -396,7 +396,7 @@ footer p{position:relative;color:var(--dim);font-size:14px;margin:16px 0 0}
   // skin switcher, remembered per browser
   const icons = { dark: 'icon.svg', light: 'icon-light.svg', red: 'icon-red.svg', graphite: 'icon-graphite.svg', mono: 'icon-mono-black.svg' };
   const setSkin = k => {
-    if (!icons[k]) k = 'dark';
+    if (!icons[k]) k = 'light';
     shop.color = k; renderShop(); // shop shows merch in the site's colour; own picker can change it after
     document.documentElement.dataset.skin = k;
     document.getElementById('navIcon').src = icons[k];
@@ -404,8 +404,8 @@ footer p{position:relative;color:var(--dim);font-size:14px;margin:16px 0 0}
     for (const b of document.querySelectorAll('.skins button')) b.setAttribute('aria-pressed', b.dataset.skin === k);
     try { localStorage.setItem('sp-skin', k); } catch (e) {}
   };
-  let saved = 'dark';
-  try { saved = localStorage.getItem('sp-skin') || 'dark'; } catch (e) {}
+  let saved = 'light';
+  try { saved = localStorage.getItem('sp-skin') || 'light'; } catch (e) {}
   setSkin(saved);
   document.querySelector('.skins').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setSkin(b.dataset.skin); });
   document.getElementById('yr').textContent = new Date().getFullYear();
