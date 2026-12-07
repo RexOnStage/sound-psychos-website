@@ -1,6 +1,6 @@
 # Handoff – Sound-Psycho's Label-Website
 
-Stand: 06.12.2026. Erste Demo, kein Produktivsystem. Website mit Merch-Shop, Icons und Visitenkarten.
+Stand: 07.12.2026. Website mit Merch-Shop, Icons und Visitenkarten. Live unter https://sound-psychos.com (Inhalte teils noch Beispiele).
 
 ## Was es ist
 
@@ -8,7 +8,24 @@ Eine statische Website für das HipHop-Label **Sound-Psycho's – Cause we sound
 Der Stil kommt vom Logo aus Adobe Express: schwarzer Splatter mit rotem Versatz, weiße, breite Schrift (Audiowide) mit schwarzer Kontur und rotem Schatten.
 
 - Vorschau (privat, Claude-Artifact): https://claude.ai/artifact/U1tqyTxfSytf55W2Emqngj
-- Repo (privat): https://github.com/RexOnStage/sound-psychos-website
+- Repo (**öffentlich**, nötig für GitHub Pages im Free-Plan): https://github.com/RexOnStage/sound-psychos-website
+- Live: https://sound-psychos.com
+
+## Hosting
+
+- **GitHub Pages** aus Branch `main`, Ordner `/` (Root). Jeder Push auf `main` geht nach ca. 1 Minute live. Kein Build.
+- Custom Domain `sound-psychos.com`, HTTPS erzwungen (Zertifikat von GitHub, Let's Encrypt).
+- **DNS** bei prepaid-host.com (Registrar, Domain registriert 07.12.2026 über InterNetX), Reiter DNS:
+  - `A` `@` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+  - `CNAME` `www` → `rexonstage.github.io`
+- Falls das Zertifikat hängt (Fehler „certificate not yet issued“): Custom Domain einmal entfernen und neu setzen, dann HTTPS erzwingen:
+  ```
+  gh api -X PUT repos/RexOnStage/sound-psychos-website/pages -F cname=null
+  gh api -X PUT repos/RexOnStage/sound-psychos-website/pages -f cname=sound-psychos.com
+  gh api -X PUT repos/RexOnStage/sound-psychos-website/pages -F https_enforced=true
+  ```
+- **Nameserver-Wechsel bei prepaid-host geht nicht:** Speichern scheitert mit „Die Domain wird beim Registrar nicht (mehr) über uns verwaltet…“. Nur über den prepaid-host-Support lösbar. Für GitHub Pages nicht nötig.
+- **Cloudflare-Reste (ungenutzt, können gelöscht werden):** Pages-Projekt `sound-psychos-website`, inaktive Custom Domain `www.sound-psychos.com`, Zone `sound-psychos.com` im Status „Pending“.
 
 ## Dateien
 
@@ -123,13 +140,20 @@ node tools/make-card.js Audiowide-Regular.ttf .
 Das Skript liest die Icon-SVGs aus dem Zielordner. Kontaktdaten stehen oben im Skript (`NAME`, `ROLE`, `LINES`).
 Farben je Theme stehen im Objekt `themes`. Das Original-Layout erzeugt `front()`, Version 2 `frontWork()`.
 
+**Bestellt (07.12.2026):** WirMachenDruck, Visitenkarten quer 85×55 mm, 4/4-farbig, 300 g Bilderdruck matt mit matter Folie, 100 Stück, 12,72 €, Lieferung bis 10.12.2026.
+Kombination: Vorderseite `card-light-front-v2-ohne-kleckse.svg`, Rückseite `card-light-back.svg`, mit echten Daten (Name, Funktion „Label Head · A&R“, info@sound-psychos.com, Telefon, sound-psychos.com, Instagram-Handle).
+Die Druckdatei (2 Seiten, 91×61 mm, reine Vektoren) wurde lokal per Edge erzeugt: `msedge --headless=new --print-to-pdf=karte.pdf seite.html` mit `@page { size: 91mm 61mm; margin: 0 }`.
+Die ausgefüllten Daten sind bewusst **nicht** im Repo, weil es öffentlich ist. Im Repo bleiben die Platzhalter. Zum Nachbestellen in einer lokalen Kopie von `tools/make-card.js` `NAME`, `ROLE` und `LINES` setzen.
+
 **Absprache:** Änderungen am Layout zuerst nur an einer Kopie für ein Theme machen. Auf andere Themes oder das Original erst übertragen, wenn ausdrücklich gewünscht.
 
 ## Offen / Platzhalter
 
 - Merch-Shop: Preise sind **Beispielwerte** (T-Shirt 29,90 €, Hoodie 59,90 €, Cap 24,90 €, Shorts 34,90 €, Socken 12,90 €, Mousepad 29,90 €, Set 179,90 €). Kein Checkout und kein Shop-Anbieter angebunden (möglich z. B. Shopify, Spreadshirt oder ein Print-on-Demand-Dienst). Die Bilder sind ImageGen-Vorschauen, keine Produktfotos. Bei einigen T-Shirt-Zuschnitten ist der Ärmelrand knapp. Mousepad-Endmaß und Größentabellen fehlen.
 
-- Visitenkarten: Name, Funktion und Kontaktdaten sind **Platzhalter**. Version 2 gibt es bisher nur für Hell. PNGs (RGB) gibt es nur für Hell V2 ohne Kleckse und die helle Rückseite. Für die Druckerei fehlt noch ein PDF in CMYK.
+- Visitenkarten: Im Repo sind Name, Funktion und Kontaktdaten **Platzhalter** (echte Daten nur in der Druckdatei, siehe oben). Version 2 gibt es bisher nur für Hell.
+- **Postfach `info@sound-psychos.com` existiert noch nicht.** Es steht auf der Visitenkarte. Bei prepaid-host unter E-Mail anlegen, sonst gehen Mails verloren.
+- Test-Merch: geplant, noch nicht begonnen.
 
 - Artists, Releases und Zahlen sind **Beispielinhalte**. Sie sind auf der Seite so markiert.
 - Play-Buttons spielen **kein Audio**, sie schalten nur die Anzeige um.
@@ -139,5 +163,4 @@ Farben je Theme stehen im Objekt `themes`. Das Original-Layout erzeugt `front()`
 - Bei LXR sind die Goldzähne im Porträt kaum zu sehen.
 - In 32 px Größe ist die Ringschrift im Favicon nicht lesbar. Besser wäre eine eigene reduzierte Favicon-Version (nur Platte und „SP“).
 - In `icon-mono-black/-white` sind die Rillen halbtransparent. Für Siebdruck oder Stempel müssen sie vereinfacht werden.
-- Kein Hosting eingerichtet. GitHub Pages würde direkt funktionieren (Settings → Pages → Branch `main`).
 - Ungeprüft: Darstellung mit geladener Google-Schrift. In der lokalen Vorschau fehlte die Netzverbindung, dort lief eine Ersatzschrift. Mit ihr bricht auf dem Handy „SOUND-PSYCHO'S“ im Startbereich in zwei Zeilen um.
